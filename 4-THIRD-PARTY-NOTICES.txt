@@ -444,3 +444,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 ========================================================================
 
 The GradientMenu interaction is an independent implementation. The reference listing does not verify a license; do not distribute its implementation or artwork. UI UX Pro Max and Hallmark were design tooling, not runtime packages. If any upstream text or source is shipped, preserve its license separately; do not ship private design guidance.
+========================================================================
+
+SAN ANDRES LEGAL GROUP PHOTOGRAPHS
+
+The photographs of the firm's attorney shown on this page (5-portrait-seated.webp
+and 6-portrait-standing.webp) were published by the firm on its own public
+Instagram profile (https://www.instagram.com/slg.ec/). They remain the property
+of San Andres Legal Group and appear in this unofficial design concept for
+concept preview only. No endorsement by the firm is stated or implied.
