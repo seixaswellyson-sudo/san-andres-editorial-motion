@@ -1,0 +1,137 @@
+/* UI UX Pro Max pass (r7) - button system, navigation organization, states.
+   Additive overlay loaded after 2-san-andres-motion-r4.css.
+   Applied guidelines: visual hierarchy (one primary action per view),
+   active nav state, consistent button geometry (46-50px targets),
+   press/hover/focus feedback on every action, organized action groups. */
+
+/* 1. Unified interaction feedback on every button-like element */
+.button,
+.header-cta,
+.public-link,
+.text-link,
+.footer-nav a {
+  transition: transform .2s, background .2s, color .2s, border-color .2s, box-shadow .2s;
+}
+.button:active,
+.header-cta:active,
+.public-link:active,
+.text-link:active,
+.footer-nav a:active {
+  transform: translateY(0) scale(.985);
+}
+
+/* 2. Visual hierarchy: the header Consultation action is the single
+      primary (solid) control; badge and nav links stay quiet. */
+.header-cta {
+  background: var(--ivory);
+  color: var(--wine);
+  border-color: var(--ivory);
+  min-height: 40px;
+  padding: 0 16px;
+  box-shadow: 0 2px 10px #1d070c33;
+}
+.header-cta:hover {
+  background: #fff9e6;
+  border-color: #fff9e6;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px #1d070c40;
+}
+
+/* 3. Active state in the primary nav (scrollspy adds .is-current) */
+.desktop-nav a.is-current {
+  color: var(--ivory);
+}
+.desktop-nav a.is-current:after {
+  transform: scaleX(1);
+}
+
+/* 4. Hero actions: aligned, equal-geometry pair on wide screens */
+@media (width>=761px) {
+  .hero-actions .button {
+    min-width: 238px;
+    min-height: 50px;
+  }
+}
+
+/* 5. Closing actions: one organized stack of three equal buttons */
+.text-link {
+  border: 1px solid #f7f0d861;
+  border-radius: 2px;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  padding: 0 18px;
+  letter-spacing: .13em;
+  font-size: .66rem;
+}
+.text-link:hover {
+  background: var(--ivory);
+  color: var(--wine);
+  border-color: var(--ivory);
+}
+.closing-actions .text-link {
+  width: 100%;
+}
+
+/* 6. Mobile: keep the primary action reachable in the header */
+@media (width<=760px) {
+  .header-cta {
+    display: inline-flex;
+    min-height: 38px;
+    padding: 0 12px;
+    font-size: .58rem;
+    box-shadow: none;
+  }
+}
+@media (width<=390px) {
+  .header-cta {
+    padding: 0 10px;
+  }
+}
+
+/* 7. Dock: even 48px targets with consistent spacing */
+.gradient-menu {
+  gap: 4px;
+  padding: 6px 8px;
+}
+.menu-item {
+  min-width: 48px;
+  min-height: 48px;
+}
+
+/* 8. Footer quick navigation (injected by ui-promax-r7.js) */
+.footer-nav {
+  flex: 1 1 100%;
+  order: 3;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid var(--line-dark);
+  margin: 26px 0 0;
+  padding: 18px 0 0;
+  display: flex;
+}
+.footer-nav a {
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #f7f0d8b8;
+  border: 1px solid #f7f0d838;
+  border-radius: 2px;
+  justify-content: center;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: .62rem;
+  font-weight: 700;
+  display: inline-flex;
+}
+.footer-nav a:hover {
+  background: var(--ivory);
+  color: var(--wine);
+  border-color: var(--ivory);
+}
+@media (width<=760px) {
+  .footer-nav a {
+    flex: 1 1 calc(50% - 8px);
+  }
+}
